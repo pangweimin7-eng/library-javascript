@@ -1,15 +1,7 @@
 import { Book } from './Book.js'
 const myLibrary = [];
 
-const newBook_btn = document.createElement('button');
-newBook_btn.textContent = "New Book";
-
-const dialog = createAddBookDialog(); 
-
-newBook_btn.addEventListener('click', () => {
-    dialog.showModal();
-});
-
+// Create dialog and assign eventListeners to 'submit' and 'cancel'
 function createAddBookDialog() {
     const dialog = document.createElement('dialog');
     dialog.id = 'addBook-dialog';
@@ -23,22 +15,25 @@ function createAddBookDialog() {
     const pagesInput = form.querySelector('#pages');
     const hasReadInput = form.querySelector('#hasRead');
 
-    form.addEventListener('submit', (event) => {
-        event.preventDefault();
-
-        const newBook = new Book( 
+    form.addEventListener("submit", () => {
+        addBookToLibrary(
             titleInput.value, 
             authorInput.value, 
             pagesInput.value, 
-            hasReadInput.checked, 
-        );
+            hasReadInput.checked 
+        )
+        console.log("Book Added");
+    });
 
-        myLibrary.push(newBook);
-    })
+    const cancelBtn = form.querySelector('button[type="button"]');
+    cancelBtn.addEventListener('click', () => {
+        dialog.close();
+    });
 
     return dialog;
 }
 
+// Generate a form to be placed inside dialog
 function getForm(){
     const fields = [
         { id: 'title',   label: 'Title',  type: 'text' },
@@ -47,12 +42,12 @@ function getForm(){
         { id: 'hasRead', label: 'Read?',  type: 'checkbox' }
     ]
     const form    = document.createElement('form');
-    form.setAttribute('id', 'addBook-form');
-    form.setAttribute('method', 'dialog');
+    form.id = 'addBook-form';
+    form.method = 'dialog';
 
     fields.forEach(field => {
         const label = document.createElement('label');
-        label.setAttribute('htmlFor', field.id);
+        label.setAttribute('for', field.id);
         label.textContent = field.label;
 
         const input = document.createElement('input');
@@ -84,6 +79,18 @@ function displayLibrary(){
         book.info();
     }
 }
+
+const newBook_btn = document.createElement('button');
+newBook_btn.textContent = "New Book";
+
+// Creates a dialog
+const dialog = createAddBookDialog(); 
+
+// Shows the dialog
+newBook_btn.addEventListener('click', () => {
+    dialog.showModal();
+});
+
 
 document.body.appendChild(newBook_btn);
 addBookToLibrary('a', 'NewtonI', 213, true);
