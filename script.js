@@ -16,8 +16,25 @@ function createAddBookDialog() {
 
     const form = getForm(); 
     dialog.appendChild(form);
-
     document.body.appendChild(dialog);
+
+    const titleInput = form.querySelector('#title');    
+    const authorInput = form.querySelector('#author');
+    const pagesInput = form.querySelector('#pages');
+    const hasReadInput = form.querySelector('#hasRead');
+
+    form.addEventListener('submit', (event) => {
+        event.preventDefault();
+
+        const newBook = new Book( 
+            titleInput.value, 
+            authorInput.value, 
+            pagesInput.value, 
+            hasReadInput.checked, 
+        );
+
+        myLibrary.push(newBook);
+    })
 
     return dialog;
 }
@@ -57,8 +74,6 @@ function getForm(){
     form.append(submitBtn, cancelBtn);
     return form;
 }
-
-
 
 function addBookToLibrary(title, author, pages, hasRead){
     myLibrary.push(new Book(title, author, pages, hasRead));
