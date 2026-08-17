@@ -2,29 +2,63 @@ import { Book } from './Book.js'
 const myLibrary = [];
 
 const newBook_btn = document.createElement('button');
-newBook_btn.setAttribute('command', 'show-modal');
-newBook_btn.setAttribute('commandFor', 'newBook_btn_btn-dialog');
 newBook_btn.textContent = "New Book";
 
+const dialog = createAddBookDialog(); 
+
 newBook_btn.addEventListener('click', () => {
-    const dialog = document.createElement('dialog');
-    dialog.setAttribute('id', 'addBook-dialog');
-    
-    const close_btn = document.createElement('button');
-    close_btn.setAttribute('commandFor', 'addBook-dialog');
-    close_btn.setAttribute('command', 'close');
-    close_btn.textContent = "Close";
-
-    const addBook_btn = document.createElement('button');
-    addBook_btn.setAttribute('class', 'addBook_btn');
-
-    const form = document.createElement('form');
-
-
-    dialog.appendChild(close_btn);
-    document.body.appendChild(dialog);
     dialog.showModal();
 });
+
+function createAddBookDialog() {
+    const dialog = document.createElement('dialog');
+    dialog.id = 'addBook-dialog';
+
+    const form = getForm(); 
+    dialog.appendChild(form);
+
+    document.body.appendChild(dialog);
+
+    return dialog;
+}
+
+function getForm(){
+    const fields = [
+        { id: 'title',   label: 'Title',  type: 'text' },
+        { id: 'author',  label: 'Author', type: 'text' },
+        { id: 'pages',   label: 'Pages',  type: 'number' },
+        { id: 'hasRead', label: 'Read?',  type: 'checkbox' }
+    ]
+    const form    = document.createElement('form');
+    form.setAttribute('id', 'addBook-form');
+    form.setAttribute('method', 'dialog');
+
+    fields.forEach(field => {
+        const label = document.createElement('label');
+        label.setAttribute('htmlFor', field.id);
+        label.textContent = field.label;
+
+        const input = document.createElement('input');
+        input.setAttribute('type', field.type);
+        input.setAttribute('id', field.id);
+        input.setAttribute('name', field.id);
+
+        form.append(label, input);
+    })
+
+    const submitBtn = document.createElement('button');
+    submitBtn.textContent = "Add";
+    submitBtn.type = "submit";
+
+    const cancelBtn = document.createElement('button');
+    cancelBtn.textContent = "Cancel";
+    cancelBtn.type = "button";
+
+    form.append(submitBtn, cancelBtn);
+    return form;
+}
+
+
 
 function addBookToLibrary(title, author, pages, hasRead){
     myLibrary.push(new Book(title, author, pages, hasRead));
