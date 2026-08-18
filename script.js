@@ -23,6 +23,7 @@ function createAddBookDialog() {
             hasReadInput.checked 
         )
         console.log("Book Added");
+        displayLibrary();
     });
 
     const cancelBtn = form.querySelector('button[type="button"]');
@@ -36,16 +37,18 @@ function createAddBookDialog() {
 // Generate a form to be placed inside dialog
 function getForm(){
     const fields = [
-        { id: 'title',   label: 'Title',  type: 'text' },
-        { id: 'author',  label: 'Author', type: 'text' },
-        { id: 'pages',   label: 'Pages',  type: 'number' },
-        { id: 'hasRead', label: 'Read?',  type: 'checkbox' }
+        { id: 'title',   label: 'Title: ',  type: 'text' },
+        { id: 'author',  label: 'Author: ', type: 'text' },
+        { id: 'pages',   label: 'Pages: ',  type: 'number' },
+        { id: 'hasRead', label: 'Read? ',  type: 'checkbox' }
     ]
     const form    = document.createElement('form');
     form.id = 'addBook-form';
     form.method = 'dialog';
 
     fields.forEach(field => {
+        const div = document.createElement('div');
+
         const label = document.createElement('label');
         label.setAttribute('for', field.id);
         label.textContent = field.label;
@@ -55,7 +58,8 @@ function getForm(){
         input.setAttribute('id', field.id);
         input.setAttribute('name', field.id);
 
-        form.append(label, input);
+        div.append(label, input);
+        form.append(div);
     })
 
     const submitBtn = document.createElement('button');
@@ -82,6 +86,8 @@ function displayLibrary(){
 
 const newBook_btn = document.createElement('button');
 newBook_btn.textContent = "New Book";
+newBook_btn.class = "newBook_btn";
+document.body.appendChild(newBook_btn);
 
 // Creates a dialog
 const dialog = createAddBookDialog(); 
@@ -92,7 +98,6 @@ newBook_btn.addEventListener('click', () => {
 });
 
 
-document.body.appendChild(newBook_btn);
 addBookToLibrary('a', 'NewtonI', 213, true);
 addBookToLibrary('b', 'NewtonII', 215, false);
 addBookToLibrary('c', 'NewtonIII', 21, true);

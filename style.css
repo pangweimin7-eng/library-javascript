@@ -1,0 +1,35 @@
+dialog {
+    border: none;
+    border-radius: 10px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    padding: 10px; 
+    gap: 10px;
+}
+
+form div {
+    display: flex;
+}
+form div label {
+    margin-right: auto;
+    margin-bottom: -8px;
+}
+
+form div input{
+    width: 60%;
+}
+
+form button {
+    height: 35px;
+    margin: -2px;
+}
+
+form [type=submit] {
+    margin-top: 15px;
+}
+
+
+
