@@ -102,7 +102,8 @@ function generateBook(book){
     const height = 120 + (book.pages % 80);
     bookE1.style.height = `${height}px`;
 
-    bookE1.style.backgroundColor = `hsl(${(book.pages * 7) % 360}, 45%, 45%)`;
+    const beigeShades = ['#FBE0C3', '#FFBB98', '#7D8E95', '#344648', '#748B6F', '#D05664'];
+    bookE1.style.backgroundColor = beigeShades[book.pages % beigeShades.length];
     bookE1.title = `${book.title} by ${book.author}`;
 
     bookshelf.appendChild(bookE1);
