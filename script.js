@@ -24,10 +24,12 @@ function createAddBookDialog() {
         )
         console.log("Book Added");
         displayLibrary();
+        form.reset();
     });
 
     const cancelBtn = form.querySelector('button[type="button"]');
     cancelBtn.addEventListener('click', () => {
+        form.reset();
         dialog.close();
     });
 
@@ -57,10 +59,13 @@ function getForm(){
         input.setAttribute('type', field.type);
         input.setAttribute('id', field.id);
         input.setAttribute('name', field.id);
+        if (field.id !== "hasRead") {
+            input.required = true;
+        }
 
         div.append(label, input);
         form.append(div);
-    })
+    });
 
     const submitBtn = document.createElement('button');
     submitBtn.textContent = "Add";

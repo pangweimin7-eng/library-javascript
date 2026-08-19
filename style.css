@@ -20,6 +20,10 @@ form div label {
 
 form div input{
     width: 60%;
+    padding-left: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    height: 15px;
 }
 
 form button {
@@ -29,6 +33,11 @@ form button {
 
 form [type=submit] {
     margin-top: 15px;
+}
+
+input:required:user-invalid {
+    border: 1px solid red;
+
 }
 
 
