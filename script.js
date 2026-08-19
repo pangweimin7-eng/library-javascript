@@ -22,7 +22,7 @@ function createAddBookDialog() {
             pagesInput.value, 
             hasReadInput.checked 
         )
-        console.log("Book Added");
+        generateBook(myLibrary.at(-1));
         displayLibrary();
         form.reset();
     });
@@ -87,6 +87,26 @@ function displayLibrary(){
     for (let book of myLibrary){
         book.info();
     }
+
+}
+
+function generateBook(book){
+    const bookshelf = document.querySelector(".bookshelf");
+    
+    const bookE1 = document.createElement('div');
+    bookE1.className = 'book';
+
+    const width = Math.min(60, Math.max(15, book.pages / 10));
+    bookE1.style.width = `${width}px`;
+    
+    const height = 120 + (book.pages % 80);
+    bookE1.style.height = `${height}px`;
+
+    bookE1.style.backgroundColor = `hsl(${(book.pages * 7) % 360}, 45%, 45%)`;
+    bookE1.title = `${book.title} by ${book.author}`;
+
+    bookshelf.appendChild(bookE1);
+
 }
 
 const newBook_btn = document.createElement('button');
@@ -106,4 +126,7 @@ newBook_btn.addEventListener('click', () => {
 addBookToLibrary('a', 'NewtonI', 213, true);
 addBookToLibrary('b', 'NewtonII', 215, false);
 addBookToLibrary('c', 'NewtonIII', 21, true);
+for (let book of myLibrary){
+    generateBook(book);
+}
 displayLibrary();

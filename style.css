@@ -1,3 +1,9 @@
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
 dialog {
     border: none;
     border-radius: 10px;
@@ -37,7 +43,36 @@ form [type=submit] {
 
 input:required:user-invalid {
     border: 1px solid red;
+}
 
+body > button {
+    margin: 10px auto;
+    height: 40px;
+    width: 150px;
+}
+
+.bookshelf {
+    background-color: lightgrey;
+    width: 50%;
+    height: 200px;
+    align-self: center;
+    
+    border-bottom: 5px solid darkblue;
+    border-left: 5px solid darkblue;
+    border-right: 5px solid darkblue;
+
+    display: flex; 
+    align-items: flex-end;
+    gap: 4px; 
+    padding: 10px 10px 15px; 
+
+}
+
+.book {
+    width: 24px; 
+    height: 150px; 
+    border-radius: 2px 2px 0 0 ;
+    background-color: red;
 }
 
 
